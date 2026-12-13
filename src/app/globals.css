@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Self-hosted faces fetched for the poster world (Anton display, Archivo body). */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --color-taxi: #ffd100;
+  /* Red surfaces carrying white text sit at alert (#d92b12, 4.9:1 on white);
+     alert-bright is reserved for large graphic type (>=24px) only. */
+  --color-alert: #d92b12;
+  --color-alert-bright: #ff3b1f;
+  --color-alert-dark: #b91e06;
+  --color-ink: #0a0a0a;
+  --color-paper: #f2efe6;
+  --color-newsprint: #d8d2c4;
+  --font-display: "Anton", "Archivo", sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-taxi);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-taxi);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-alert);
+  outline-offset: 3px;
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-alert);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-taxi);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border: 2px solid var(--color-taxi);
+}
+
+/* Poster-board button: one corner cut, as printed on the QUALITY BAR board. */
+.notched {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* Bordered variant: an outer clipped frame in the border colour wraps a
+   clipped inner fill, so the frame follows the cut instead of being sliced. */
+.notched-frame {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* Newsprint halftone grain for the yellow wall. */
+.halftone {
+  background-image: radial-gradient(
+    rgba(10, 10, 10, 0.13) 1px,
+    transparent 1.5px
+  );
+  background-size: 7px 7px;
+}
+
+/* The one authored motion: the red verdict band slams across the headline once. */
+@keyframes band-in {
+  from {
+    transform: rotate(-2.5deg) translateX(-7%);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-2.5deg) translateX(0);
+    opacity: 1;
+  }
+}
+.band-in {
+  animation: band-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .band-in {
+    animation: none;
+  }
+}

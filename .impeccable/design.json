@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:02:43Z",
+  "title": "Design System: Cluch Capitol",
+  "seededFrom": {
+    "catalogId": "brand-identity-canon-scher-street-typography",
+    "seed": "e6c1c41e660aa4dc",
+    "board": ".impeccable/mocks/worlds/brand-identity-canon-scher-street-typography-board.webp",
+    "directionContract": ".impeccable/surfaces/src-app-page-tsx.md"
+  },
+  "extensions": {
+    "colorMeta": {
+      "taxi": { "role": "primary", "displayName": "Taxi Poster Yellow", "canonical": "#ffd100", "tonalRamp": ["oklch(15% 0.08 98)", "oklch(28% 0.13 98)", "oklch(41% 0.17 98)", "oklch(54% 0.19 98)", "oklch(67% 0.19 98)", "oklch(80% 0.18 98)", "oklch(89% 0.13 98)", "oklch(96% 0.08 98)"] },
+      "alert": { "role": "secondary", "displayName": "Alert Signal Red", "canonical": "#ff3b1f", "tonalRamp": ["oklch(15% 0.09 36)", "oklch(28% 0.15 36)", "oklch(41% 0.19 36)", "oklch(54% 0.21 36)", "oklch(67% 0.20 36)", "oklch(80% 0.16 36)", "oklch(89% 0.11 36)", "oklch(96% 0.06 36)"] },
+      "alert-dark": { "role": "secondary", "displayName": "Alert Deep Red", "canonical": "#d92b12", "tonalRamp": ["oklch(15% 0.08 33)", "oklch(28% 0.14 33)", "oklch(41% 0.18 33)", "oklch(54% 0.20 33)", "oklch(67% 0.19 33)", "oklch(80% 0.15 33)", "oklch(89% 0.10 33)", "oklch(96% 0.06 33)"] },
+      "ink": { "role": "neutral", "displayName": "Poster Ink Black", "canonical": "#0a0a0a", "tonalRamp": ["oklch(15% 0.004 0)", "oklch(28% 0.004 0)", "oklch(41% 0.004 0)", "oklch(54% 0.004 0)", "oklch(67% 0.003 0)", "oklch(80% 0.003 0)", "oklch(89% 0.002 0)", "oklch(96% 0.001 0)"] },
+      "paper": { "role": "neutral", "displayName": "Poster Paper", "canonical": "#f2efe6", "tonalRamp": ["oklch(15% 0.020 95)", "oklch(28% 0.018 95)", "oklch(41% 0.016 95)", "oklch(54% 0.014 95)", "oklch(67% 0.012 95)", "oklch(80% 0.010 95)", "oklch(89% 0.008 95)", "oklch(96% 0.005 95)"] },
+      "newsprint": { "role": "neutral", "displayName": "Newsprint Gray", "canonical": "#d8d2c4", "tonalRamp": ["oklch(15% 0.025 95)", "oklch(28% 0.023 95)", "oklch(41% 0.021 95)", "oklch(54% 0.019 95)", "oklch(67% 0.017 95)", "oklch(80% 0.014 95)", "oklch(89% 0.010 95)", "oklch(96% 0.006 95)"] },
+      "signal-white": { "role": "neutral", "displayName": "Signal White", "canonical": "#ffffff", "tonalRamp": ["oklch(15% 0.003 0)", "oklch(28% 0.003 0)", "oklch(41% 0.002 0)", "oklch(54% 0.002 0)", "oklch(67% 0.002 0)", "oklch(80% 0.001 0)", "oklch(89% 0.001 0)", "oklch(96% 0.000 0)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero shout only: DON'T BUY IT BLIND. at clamp scale, tight leading." },
+      "headline": { "displayName": "Headline", "purpose": "Section shouts in Anton uppercase with one alert-deep accent word." },
+      "title": { "displayName": "Title", "purpose": "Card, step, and panel titles in Anton uppercase." },
+      "body": { "displayName": "Body", "purpose": "Archivo explanations, notes, and select text at reading size." },
+      "label": { "displayName": "Label", "purpose": "Form labels, tags, ticker, and small button labels in Anton uppercase." },
+      "button": { "displayName": "Button", "purpose": "Primary call-to-action labels in Anton uppercase at 1.25rem." },
+      "data": { "displayName": "Data", "purpose": "Monospace plate row on the sample report; tabular figures elsewhere." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "band-in", "value": "band-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both — rotate(-2.5deg) translateX(-7%) opacity 0 to rotate(-2.5deg) translateX(0) opacity 1", "purpose": "The one authored motion: the alert hero band slams across the headline once on load." },
+      { "name": "color-state-transition", "value": "transition-colors — background and text colour only, no movement, on button hovers", "purpose": "All button state changes are colour swaps; nothing lifts, scales, or slides." },
+      { "name": "faq-marker", "value": "transition-transform — the alert-deep plus marker rotates 0deg to 45deg when its details element opens", "purpose": "FAQ open/close cue on the sample-report notes and FAQ summaries." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: band-in animation none; html scroll-behavior auto", "purpose": "Disables the band slam and smooth scrolling for reduced-motion users." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Alert Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Alert-red notched call to action — match-form submit and verdict-path actions; hover deepens to alert-deep.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#match\">Show matched mechanics <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #ff3b1f; color: #ffffff; font-family: Anton, Archivo, sans-serif; font-size: 20px; font-weight: 400; letter-spacing: 0.025em; text-transform: uppercase; text-decoration: none; padding: 16px 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #d92b12; } .ds-btn-primary:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Ink-ground notched button with paper text for the header and mechanic doors; hover deepens to alert-deep with paper text retained.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#match\">Get matched</a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; background: #0a0a0a; color: #f2efe6; font-family: Anton, Archivo, sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 0.025em; text-transform: uppercase; text-decoration: none; padding: 10px 20px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ink:hover { background: #d92b12; } .ds-btn-ink:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Taxi Button on Ink",
+      "kind": "button",
+      "refersTo": "button-taxi",
+      "description": "Taxi-ground notched button on ink sections; hover flips ground to alert and text to signal white.",
+      "html": "<a class=\"ds-btn-taxi\" href=\"#representative\">Apply for verification</a>",
+      "css": ".ds-btn-taxi { display: inline-flex; align-items: center; gap: 8px; background: #ffd100; color: #0a0a0a; font-family: Anton, Archivo, sans-serif; font-size: 20px; font-weight: 400; text-transform: uppercase; text-decoration: none; padding: 16px 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-taxi:hover { background: #ff3b1f; color: #ffffff; } .ds-btn-taxi:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Paper Button on Alert",
+      "kind": "button",
+      "refersTo": "button-paper",
+      "description": "Paper-ground notched button on the closing alert poster; hover flips ground to taxi with ink text retained.",
+      "html": "<a class=\"ds-btn-paper\" href=\"#match\">Start with your car <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-paper { display: inline-flex; align-items: center; gap: 8px; background: #f2efe6; color: #0a0a0a; font-family: Anton, Archivo, sans-serif; font-size: 20px; font-weight: 400; text-transform: uppercase; text-decoration: none; padding: 16px 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-paper:hover { background: #ffd100; } .ds-btn-paper:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button on Alert",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Transparent notched button ruled in 3px signal white on the closing alert poster; hover fills ink.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#mechanics\">Mechanic verification</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #ffffff; border: 3px solid #ffffff; font-family: Anton, Archivo, sans-serif; font-size: 20px; font-weight: 400; text-transform: uppercase; text-decoration: none; padding: 16px 28px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: #0a0a0a; } .ds-btn-outline:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Match Select Field",
+      "kind": "input",
+      "refersTo": "input-select",
+      "description": "Square paper select with 2px ink border and alert-deep chevron inside the ink match-form bar; taxi Anton label above.",
+      "html": "<div class=\"ds-match-field\"><label class=\"ds-field-label\" for=\"ds-make\">Make</label><div class=\"ds-field-wrap\"><select class=\"ds-select\" id=\"ds-make\"><option>Hyundai</option><option>Maruti Suzuki</option><option>Tata</option></select><svg class=\"ds-chevron\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div>",
+      "css": ".ds-match-field { background: #0a0a0a; padding: 20px; } .ds-field-label { display: block; font-family: Anton, Archivo, sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 0.025em; text-transform: uppercase; color: #ffd100; margin-bottom: 8px; } .ds-field-wrap { position: relative; } .ds-select { width: 100%; appearance: none; background: #f2efe6; color: #0a0a0a; border: 2px solid #0a0a0a; font-family: Archivo, system-ui, sans-serif; font-size: 18px; font-weight: 500; padding: 14px 44px 14px 16px; caret-color: #ff3b1f; } .ds-select:focus { outline: none; } .ds-chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #d92b12; pointer-events: none; }"
+    },
+    {
+      "name": "Sticky Poster Header",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Sticky taxi header with 3px ink bottom rule, Anton wordmark with alert-deep accent, underlined links, and ink notched button.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#top\">Cluch <span>Capitol</span></a><nav class=\"ds-nav-links\" aria-label=\"Primary\"><a href=\"#how\">How matching works</a><a href=\"#sample\">Sample report</a><a href=\"#mechanics\">For mechanics</a><a href=\"#faq\">FAQ</a></nav><a class=\"ds-nav-cta\" href=\"#match\">Get matched</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #ffd100; color: #0a0a0a; border-bottom: 3px solid #0a0a0a; padding: 12px 20px; font-family: Archivo, system-ui, sans-serif; } .ds-wordmark { font-family: Anton, Archivo, sans-serif; font-size: 28px; line-height: 1; letter-spacing: 0.025em; text-transform: uppercase; color: #0a0a0a; text-decoration: none; } .ds-wordmark span { color: #d92b12; } .ds-nav-links { display: flex; align-items: center; gap: 28px; font-size: 18px; font-weight: 600; } .ds-nav-links a { color: #0a0a0a; text-decoration: none; } .ds-nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-nav-cta { background: #0a0a0a; color: #f2efe6; font-family: Anton, Archivo, sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 0.025em; text-transform: uppercase; text-decoration: none; padding: 10px 20px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-cta:hover { background: #d92b12; } .ds-nav a:focus-visible { outline: 3px solid #ff3b1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sample Report Sheet",
+      "kind": "card",
+      "refersTo": "card-sample-report",
+      "description": "Paper proof sheet ruled in 3px ink: monospace plate row, hairline score rows with word-plus-number states, and the rotated verdict stamp.",
+      "html": "<article class=\"ds-report\"><div class=\"ds-plate\"><span><strong>Sample car</strong></span><span>Hyundai Creta 2021</span><span>Petrol automatic</span><span>Delhi</span><span>48,200 km shown</span></div><div class=\"ds-score-row\"><span>Tyres &amp; wheels</span><span class=\"ds-score-meta\"><span class=\"ds-score-state\">Poor</span><span class=\"ds-score-num\">5<span class=\"ds-score-den\">/10</span></span></span></div><p class=\"ds-stamp\">Buy with negotiation</p></article>",
+      "css": ".ds-report { background: #f2efe6; color: #0a0a0a; border: 3px solid #0a0a0a; padding: 24px; font-family: Archivo, system-ui, sans-serif; transform: rotate(-0.5deg); } .ds-plate { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: ui-monospace, \"Cascadia Mono\", Consolas, monospace; font-size: 16px; border-bottom: 3px solid #0a0a0a; padding-bottom: 20px; } .ds-score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 18px; border-bottom: 2px solid rgba(10, 10, 10, 0.15); padding: 10px 0; } .ds-score-meta { display: inline-flex; align-items: baseline; gap: 16px; } .ds-score-state { font-family: Anton, Archivo, sans-serif; font-size: 16px; text-transform: uppercase; color: #d92b12; } .ds-score-num { font-family: Anton, Archivo, sans-serif; font-size: 24px; font-variant-numeric: tabular-nums; } .ds-score-den { font-size: 18px; color: rgba(10, 10, 10, 0.5); } .ds-stamp { display: inline-block; margin-top: 16px; border: 4px solid #d92b12; color: #d92b12; font-family: Anton, Archivo, sans-serif; font-size: 24px; text-transform: uppercase; padding: 8px 16px; transform: rotate(-2deg); }"
+    },
+    {
+      "name": "Mechanic Initials Tile",
+      "kind": "chip",
+      "refersTo": "chip-initials",
+      "description": "Taxi tile with 2px ink border and the button notch, leading each sample mechanic row in match results.",
+      "html": "<span class=\"ds-chip-initials\" aria-hidden=\"true\">RV</span>",
+      "css": ".ds-chip-initials { display: inline-block; background: #ffd100; color: #0a0a0a; border: 2px solid #0a0a0a; font-family: Anton, Archivo, sans-serif; font-size: 24px; font-weight: 400; padding: 8px 12px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pasted Street Poster",
+    "overview": "The built homepage is a poster wall pasted up in sections, not a calm product hero. Taxi yellow and paper grounds alternate with ink-black reversed sections, ink-black compressed all-caps Anton type does the shouting at architectural scale, and one alert-red band crosses the hero as the action word. Ruled 3px ink borders, square corners, small rotations, stamps, and tabular figures hold the loudness to a plate-and-poster discipline, so the page still reads as one wall with all copy removed.\n\nUnder the shout, the mechanism stays plain and legible: Archivo body text in ink at 85% explains verified-before-visible, matched-to-your-car, and scored-verdict in ordinary sentences, and the black match-form bar turns the poster itself into the working door. The system refuses the category default it was built against — a calm SaaS hero over stock car photography with equal feature cards — and refuses generic purple-gradient SaaS entirely. Alert red is rationed to action, verdict, and focus; everything else is taxi, paper, or ink.",
+    "keyCharacteristics": [
+      "Taxi-yellow poster wall with paper sheets pasted on it, ruled in 3px ink, flat — no shadows, no rounded corners.",
+      "Anton compressed all-caps display at clamp scale; Archivo carries every explanation; monospace and tabular numerals carry the plate data.",
+      "One alert-red voice for the submit, the verdict band, hovers, focus, and the closing poster ground; deep alert red does the smaller working roles.",
+      "Notched-corner buttons (one 18px top-right cut) are the only clipped shape in the system.",
+      "Slight rotations (-2deg to 1deg), a CSS halftone dot grain, and one authored band-in motion keep the wall pasted-up, never gridded-flat."
+    ],
+    "rules": [
+      { "name": "The Taxi Wall Rule", "body": "Taxi yellow is the wall and paper is the sheet pasted on it; ink type and rules hold the two together. Sections alternate taxi, paper, ink, and one alert closing ground — never a blend, gradient, or photographic ground between them.", "section": "colors" },
+      { "name": "The Alert-Is-Action Rule", "body": "Full-strength alert marks the act, the verdict, and focus — never decoration. Alert-deep carries the smaller working roles (hovers, icons, state words, stamp borders); if alert appears somewhere nothing happens and nothing is decided, it is wrong.", "section": "colors" },
+      { "name": "The Shout-and-Plate Rule", "body": "Anton shouts in caps at architectural scale, Archivo explains at reading size, and figures lock into tabular alignment. Hierarchy is scale contrast alone — there is no mid-size decorative type between the shout and the explanation.", "section": "typography" },
+      { "name": "The Flat Poster Rule", "body": "Surfaces are flat at rest and stay flat. Depth comes from rule, reversal, and rotation — if a block needs to stand out, reverse its ground or rule it in 3px ink; never shadow it.", "section": "elevation" },
+      { "name": "The One Cut Rule", "body": "The only cut corner in the system is the button's 18px top-right notch. Everything else stays square — a second clipped or rounded corner anywhere breaks the poster.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do set the shout in Anton uppercase at clamp scale (hero 0.88 leading, -0.01em tracking) and let Archivo carry every explanation at 18–20px in ink/paper at 85% or fuller.",
+      "Do keep every corner square and every sheet ruled in 3px ink (2px for selects and tiles, 4px only on the verdict stamp).",
+      "Do notch buttons with the single 18px top-right cut and transition colour only on hover.",
+      "Do reserve full alert red for the submit, the verdict, focus, and the closing poster ground; use alert-deep for hovers, icons, state words, and stamp borders.",
+      "Do put signal white only on alert grounds, and pair every score state and verdict with a word and tabular numerals — never colour alone.",
+      "Do let depth come from ground reversal, ruling, rotation (-2deg to 1deg), and stickiness; keep the halftone grain (1px dots, 13% ink, 7px grid) on taxi and alert poster sections only.",
+      "Do run the band-in motion once, rotate(-2.5deg) into place, and remove it (with smooth scrolling) under prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't round corners, add shadows, glass, gradients, or photographic grounds — the poster is flat, ruled, and printed in four colours.",
+      "Don't set body copy, form values, or explanations in Anton, and don't shout below headline scale outside labels, buttons, tags, and stamps.",
+      "Don't spend alert red on decoration, dividers, or large quiet areas; don't use taxi as text on paper or paper as text on taxi at reading size.",
+      "Don't adopt the board-only Wash Yellow or a separate halftone-black token — neither exists in the built code — and don't use Newsprint Gray as a ground until a surface actually applies it.",
+      "Don't let the diagonal band or rotations become travelling decoration: one band-in, small tilts on sheets and stamps, sections overflow-hidden so nothing scrolls sideways.",
+      "Don't hide match reasons, verification state, or score states behind colour or icon alone; every claim that matters carries its words."
+    ]
+  }
+}
