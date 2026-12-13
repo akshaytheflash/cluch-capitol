@@ -1,0 +1,307 @@
+// Cluch Capitol — Increment 1 schema.
+// Users + mechanic verification (photo, qualifications, proficiency test),
+// admin CRUD/bypass/audit, and reference data. Customer onboarding/matching,
+// bookings and reports are increment 2 (models added there, forward-compatible).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  MECHANIC
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum VerificationStatus {
+  NOT_SUBMITTED
+  PENDING
+  UNDER_REVIEW
+  NEEDS_MORE_INFO
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum VerificationPath {
+  A_DIPLOMA_5Y
+  B_EXPERIENCE_10Y
+}
+
+enum EducationLevel {
+  MATRIC
+  INTER
+  DIPLOMA
+  OTHER_CERT
+}
+
+enum MediaKind {
+  PHOTO
+  DIPLOMA_MARKSHEET
+  MATRIC_CERT
+  INTER_CERT
+  EXPERIENCE_PROOF
+  GOVT_ID
+  OTHER
+}
+
+enum Gate {
+  PHOTO
+  TEST
+  DOCUMENTS
+  ELIGIBILITY
+}
+
+enum ReviewDecision {
+  APPROVED
+  REJECTED
+  NEEDS_MORE_INFO
+  SUSPENDED
+  REINSTATED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique // stored lower-cased by the auth layer
+  passwordHash String
+  role         Role
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  lastLoginAt  DateTime?
+
+  customerProfile CustomerProfile?
+  mechanicProfile MechanicProfile?
+  mediaFiles      MediaFile[]       @relation("MediaOwner")
+  testAttempts    TestAttempt[]
+  gateBypasses    GateBypass[]      @relation("BypassSubject")
+  bypassesGiven   GateBypass[]      @relation("BypassActor")
+  reviewsGiven    VerificationReview[] @relation("ReviewActor")
+  auditLogs       AuditLog[]        @relation("AuditActor")
+
+  @@index([role, status])
+}
+
+model CustomerProfile {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String?
+  city      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MechanicProfile {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fullName          String
+  displayName       String?
+  bio               String?
+  phone             String // compulsory; OTP verification deferred (no fake "verified" flag)
+  city              String?
+  state             String?
+  workshopName      String?
+  yearsExperience   Int     @default(0)
+  experienceSummary String? // employers/roles/years free text + referee details
+
+  // Declared qualifications (documents are checked against these).
+  hasMatric  Boolean @default(false)
+  hasInter   Boolean @default(false)
+  hasDiploma Boolean @default(false)
+  diplomaField String? // e.g. "Mechanical", "Automobile"
+
+  specializations String[] @default([])
+
+  photoMediaId String?    @unique
+  photoMedia   MediaFile? @relation("MechanicPhoto", fields: [photoMediaId], references: [id], onDelete: SetNull)
+
+  verificationStatus VerificationStatus @default(NOT_SUBMITTED)
+  verificationPath   VerificationPath?
+  verifiedAt         DateTime?
+  verifiedById       String?
+  statusReason       String? // last rejection / needs-more-info / suspension reason
+  submittedAt        DateTime?
+  isActive           Boolean @default(false) // true only when VERIFIED and account ACTIVE
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  education   Education[]
+  expertise   MechanicExpertise[]
+  mediaFiles  MediaFile[]
+  testAttempts TestAttempt[]
+  gateBypasses GateBypass[]
+  reviews     VerificationReview[]
+
+  @@index([verificationStatus, isActive])
+  @@index([city])
+}
+
+model Education {
+  id          String         @id @default(cuid())
+  mechanicId  String
+  mechanic    MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  level       EducationLevel
+  institution String?
+  year        Int?
+  createdAt   DateTime       @default(now())
+
+  @@index([mechanicId, level])
+}
+
+model MechanicExpertise {
+  id             String          @id @default(cuid())
+  mechanicId     String
+  mechanic       MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  makeId         String
+  make           CarMake         @relation(fields: [makeId], references: [id], onDelete: Cascade)
+  coversAllModels Boolean        @default(true) // increment 1: makes only; models in increment 2 matching
+
+  @@unique([mechanicId, makeId])
+  @@index([makeId])
+}
+
+/// Indexed media: files live in MEDIA_DIR on disk, every file has a row here.
+/// Qualification documents are private (owner + admins only, via /api/media/[id]).
+model MediaFile {
+  id             String    @id @default(cuid())
+  ownerUserId    String
+  owner          User      @relation("MediaOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  mechanicId     String?
+  mechanic       MechanicProfile? @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  kind           MediaKind
+  storagePath    String // relative to MEDIA_DIR, e.g. "<userId>/<uuid>.jpg"
+  originalName   String
+  mime           String
+  sizeBytes      Int
+  createdAt      DateTime  @default(now())
+  deletedAt      DateTime?
+
+  mechanicPhotoOf MechanicProfile? @relation("MechanicPhoto")
+
+  @@index([ownerUserId, kind])
+  @@index([mechanicId, kind])
+}
+
+model TestQuestion {
+  id            String   @id @default(cuid())
+  prompt        String
+  options       String[] // exactly 4 in UI; server validates 2..6
+  correctIndex  Int
+  explanation   String?
+  category      String   @default("General")
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model TestAttempt {
+  id           String          @id @default(cuid())
+  mechanicId   String
+  mechanic     MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scorePercent Int
+  correctCount Int
+  total        Int
+  passed       Boolean
+  // Snapshot of what was asked/answered so later question edits can't rewrite history.
+  answers      Json // [{questionId, selectedIndex, correctIndex}]
+  submittedAt  DateTime @default(now())
+
+  @@index([mechanicId, submittedAt])
+}
+
+model PlatformSetting {
+  id              Int      @id @default(1)
+  testPassPercent Int      @default(70)
+  testMaxAttempts Int      @default(3)
+  updatedById     String?
+  updatedAt       DateTime @updatedAt
+}
+
+model GateBypass {
+  id         String  @id @default(cuid())
+  mechanicId String
+  mechanic   MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  subjectId  String
+  subject    User    @relation("BypassSubject", fields: [subjectId], references: [id], onDelete: Cascade)
+  gate       Gate
+  reason     String
+  createdById String
+  createdBy  User    @relation("BypassActor", fields: [createdById], references: [id], onDelete: Cascade)
+  revokedAt  DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([mechanicId, gate, revokedAt])
+}
+
+model VerificationReview {
+  id           String          @id @default(cuid())
+  mechanicId   String
+  mechanic     MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  adminId      String
+  admin        User            @relation("ReviewActor", fields: [adminId], references: [id], onDelete: Cascade)
+  decision     ReviewDecision
+  pathApplied  VerificationPath?
+  reason       String?
+  createdAt    DateTime        @default(now())
+
+  @@index([mechanicId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  action     String // e.g. "user.create", "mechanic.bypass.grant", "media.view"
+  entityType String
+  entityId   String
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}
+
+model CarMake {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  models    CarModel[]
+  expertise MechanicExpertise[]
+}
+
+model CarModel {
+  id     String  @id @default(cuid())
+  makeId String
+  make   CarMake @relation(fields: [makeId], references: [id], onDelete: Cascade)
+  name   String
+  slug   String
+
+  @@unique([makeId, name])
+  @@index([makeId])
+}
+
+model City {
+  id    String @id @default(cuid())
+  name  String @unique
+  state String?
+}

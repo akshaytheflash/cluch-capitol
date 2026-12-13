@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# uploaded mechanic photos/documents (indexed in DB, stored on disk/volume)
+media/
 
 # vercel
 .vercel

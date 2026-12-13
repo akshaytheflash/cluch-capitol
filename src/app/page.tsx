@@ -57,7 +57,7 @@ const FAQS: Array<[string, string]> = [
   ],
   [
     "How is a mechanic verified?",
-    "Two paths, checked by our team from real documents: Matric + Inter + a mechanical/automobile diploma with 5 years of experience, or 10 years of experience without a diploma. A phone number is compulsory and OTP-verified, and it is never shown publicly. Profiles stay invisible until verification passes.",
+    "Two paths, checked by our team from real documents: Matric + Inter + a mechanical/automobile diploma with 5 years of experience, or 10 years of experience without a diploma. Mechanics also upload a photo and pass a short proficiency test. A phone number is compulsory and never shown publicly. Profiles stay invisible until verification passes.",
   ],
   [
     "What does the inspection cover?",
@@ -97,12 +97,15 @@ export default function Home() {
             <a className="hover:underline underline-offset-4" href="#mechanics">For mechanics</a>
             <a className="hover:underline underline-offset-4" href="#faq">FAQ</a>
           </nav>
-          <a
-            href="#match"
-            className="notched bg-ink text-paper font-display uppercase px-5 py-2.5 text-lg hover:bg-alert-dark transition-colors"
-          >
-            Get matched
-          </a>
+          <span className="flex items-center gap-4">
+            <a className="hover:underline underline-offset-4 hidden sm:inline" href="/login">Log in</a>
+            <a
+              href="/signup?role=CUSTOMER"
+              className="notched bg-ink text-paper font-display uppercase px-5 py-2.5 text-lg hover:bg-alert-dark transition-colors"
+            >
+              Get matched
+            </a>
+          </span>
         </div>
       </header>
 
@@ -438,7 +441,7 @@ export default function Home() {
 
             <ul className="mt-8 grid gap-x-8 gap-y-3 text-lg text-paper/90 sm:grid-cols-2">
               {[
-                "Phone number compulsory, OTP-verified — and never shown publicly.",
+                "Phone number compulsory — and never shown publicly.",
                 "Government ID and certificates stay private; admins only.",
                 "List the cars you truly know — that list decides who sees you.",
                 "Set your own inspection fee and availability.",
@@ -453,7 +456,7 @@ export default function Home() {
             </ul>
 
             <a
-              href="#representative"
+              href="/signup?role=MECHANIC"
               className="notched mt-9 inline-flex items-center gap-2 bg-taxi text-ink font-display uppercase text-xl px-7 py-4 hover:bg-alert hover:text-white transition-colors"
             >
               <FileText aria-hidden size={22} />
@@ -508,7 +511,7 @@ export default function Home() {
                 <ArrowRight aria-hidden size={22} />
               </a>
               <a
-                href="#mechanics"
+                href="/signup?role=MECHANIC"
                 className="notched-frame group inline-flex bg-white p-[3px]"
               >
                 <span className="notched flex items-center gap-2 bg-alert px-7 py-4 font-display uppercase text-xl transition-colors group-hover:bg-ink">

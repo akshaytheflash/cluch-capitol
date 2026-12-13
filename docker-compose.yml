@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cluch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: cluch_capitol
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cluch -d cluch_capitol"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://cluch:${POSTGRES_PASSWORD:-change-me}@db:5432/cluch_capitol?schema=public
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      MEDIA_DIR: /data/media
+      # Used on first boot by the seed step (see README "First deploy").
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@cluchcapitol.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      NODE_ENV: production
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - media_data:/data/media
+    # Boot: apply migrations -> seed reference data/admin (idempotent) -> serve.
+    command: >
+      sh -c "node node_modules/prisma/build/index.js migrate deploy && node prisma/seed.mjs && node server.js"
+
+volumes:
+  db_data:
+  media_data:
